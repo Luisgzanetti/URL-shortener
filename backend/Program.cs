@@ -1,8 +1,13 @@
+using backend.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddControllers();
+
+// Register our in-memory URL service for Dependency Injection
+builder.Services.AddSingleton<IUrlService, UrlService>();
 
 var app = builder.Build();
 
@@ -14,9 +19,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapGet("/", () =>
-{
-    return "Hello World";
-});
+// Map controller routes (e.g., /api/urls)
+app.MapControllers();
 
 app.Run();
+
